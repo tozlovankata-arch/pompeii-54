@@ -1,649 +1,591 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f2e9">
 <title>54 дні з Марією — Помпейська дев'ятниця</title>
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="54 дні з Марією">
-<meta name="theme-color" content="#132644">
 <style>
-  :root {
-    --navy: #132644;
-    --navy-2: #1c355e;
-    --gold: #c99a3b;
-    --gold-light: #e5be6b;
-    --bg: #f4f5f7;
-    --card: #ffffff;
-    --text: #151c28;
-    --muted: #647084;
-    --border: #e3e7ee;
-    --accent-soft: #eef2f8;
-  }
-  body.dark {
-    --bg: #0d131f;
-    --card: #162033;
-    --text: #eef2f8;
-    --muted: #9aa7bd;
-    --border: #25344f;
-    --accent-soft: #1d2b44;
-  }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    padding-bottom: 84px;
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-  .topbar {
-    background: var(--navy);
-    color: #fff;
-    padding: 16px 18px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 20;
-  }
-  .topbar .eyebrow {
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--gold-light);
-    font-weight: 600;
-    margin-bottom: 2px;
-  }
-  .topbar h1 {
-    margin: 0;
-    font-size: 21px;
-    font-weight: 700;
-    line-height: 1.2;
-  }
-  .theme-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.2);
-    background: rgba(255,255,255,0.08);
-    color: #fff;
-    font-size: 17px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .container {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 14px 14px 20px;
-  }
-  .hero-card {
-    background: linear-gradient(145deg, var(--navy), var(--navy-2));
-    color: #fff;
-    border-radius: 18px;
-    padding: 20px;
-    box-shadow: 0 8px 24px rgba(19, 38, 68, 0.14);
-    margin-bottom: 14px;
-  }
-  .hero-meta {
-    font-size: 11.5px;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: var(--gold-light);
-    font-weight: 700;
-    margin-bottom: 6px;
-  }
-  .hero-card h2 {
-    margin: 0 0 6px;
-    font-size: 24px;
-    font-weight: 700;
-  }
-  .hero-card p {
-    margin: 0 0 16px;
-    color: rgba(255,255,255,0.86);
-    font-size: 14.5px;
-    line-height: 1.45;
-  }
-  .btn-gold {
-    display: block;
-    width: 100%;
-    border: none;
-    border-radius: 12px;
-    background: var(--gold);
-    color: #141923;
-    font-size: 15px;
-    font-weight: 700;
-    padding: 13px 16px;
-    cursor: pointer;
-    text-align: center;
-  }
-  .btn-secondary {
-    display: block;
-    width: 100%;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--accent-soft);
-    color: var(--text);
-    font-size: 14px;
-    font-weight: 600;
-    padding: 11px 14px;
-    cursor: pointer;
-    margin-top: 10px;
-  }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 16px 18px;
-    margin-bottom: 14px;
-  }
-  .card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 4px;
-  }
-  .small-label {
-    font-size: 11.5px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-    font-weight: 700;
-  }
-  .pct {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--gold);
-  }
-  .path-title {
-    font-size: 21px;
-    font-weight: 700;
-    margin: 2px 0 10px;
-  }
-  .progress-track {
-    height: 8px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    overflow: hidden;
-    margin-bottom: 10px;
-  }
-  .progress-fill {
-    height: 100%;
-    background: var(--gold);
-    border-radius: 999px;
-    transition: width 0.25s ease;
-  }
-  .muted-note {
-    font-size: 13.5px;
-    color: var(--muted);
-    line-height: 1.45;
-    margin: 0;
-  }
-  .prayer-section-title {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--gold);
-    margin: 18px 0 6px;
-  }
-  .prayer-text {
-    font-size: 15px;
-    line-height: 1.65;
-    margin: 0 0 12px;
-    white-space: pre-line;
-  }
-  .mystery-block {
-    background: var(--accent-soft);
-    border-radius: 12px;
-    padding: 12px 14px;
-    margin-bottom: 10px;
-  }
-  .mystery-title {
-    font-weight: 700;
-    font-size: 14.5px;
-    margin-bottom: 6px;
-  }
-  .mystery-meditation {
-    font-size: 14px;
-    line-height: 1.55;
-    margin-bottom: 8px;
-  }
-  .mystery-order {
-    font-size: 13.5px;
-    line-height: 1.55;
-    white-space: pre-line;
-  }
-  .day-selector {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    margin-bottom: 12px;
-  }
-  select, input[type="date"] {
-    flex: 1;
-    padding: 10px 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    font-size: 14px;
-  }
-  .calendar-grid {
-    display: grid;
-    grid-template-columns: repeat(9, 1fr);
-    gap: 6px;
-    margin-top: 10px;
-  }
-  .day-pill {
-    aspect-ratio: 1;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--accent-soft);
-    color: var(--text);
-    font-weight: 700;
-    font-size: 13px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .day-pill.done {
-    background: var(--gold);
-    color: #141923;
-    border-color: var(--gold);
-  }
-  .day-pill.active {
-    outline: 2px solid var(--navy-2);
-  }
-  .bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: var(--card);
-    border-top: 1px solid var(--border);
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    padding: 6px 4px 10px;
-    z-index: 30;
-  }
-  .nav-btn {
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-    padding: 4px 2px;
-  }
-  .nav-btn.active {
-    color: var(--gold);
-  }
-  .nav-icon {
-    font-size: 18px;
-    line-height: 1;
-  }
-  .hidden { display: none; }
-  .status-badge {
-    display: inline-block;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    background: var(--accent-soft);
-    color: var(--gold);
-    margin-bottom: 6px;
-  }
+:root{
+--bg:#f8f2e9;--card:#fffdf9;--text:#382d32;
+--muted:#897b7d;--accent:#95647e;--line:#eadde0;
+--gold:#b99960;--soft:#f0e5e9
+}
+body.dark{
+--bg:#211d25;--card:#302936;--text:#f4eaf0;
+--muted:#c0b0bd;--accent:#d9a8c0;--line:#514253;
+--gold:#ddbd80;--soft:#403440
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:var(--bg);color:var(--text);
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+line-height:1.7;padding-bottom:100px
+}
+header{text-align:center;padding:30px 16px 18px}
+header .symbol{font-size:35px;color:var(--gold)}
+header h1{font-family:Georgia,serif;font-weight:normal;font-size:29px;margin:5px}
+header p{font-size:11px;letter-spacing:2px;color:var(--muted)}
+main{max-width:720px;margin:auto;padding:12px}
+.card{
+background:var(--card);border:1px solid var(--line);
+border-radius:18px;padding:18px;margin-bottom:15px
+}
+h2,h3{font-family:Georgia,serif;font-weight:normal}
+h2{font-size:25px;margin:8px 0}
+h3{font-size:21px}
+p{margin:8px 0}
+.small{font-size:13px;color:var(--muted)}
+.center{text-align:center}
+button,select,input,textarea{
+font:inherit;border-radius:12px
+}
+button{
+border:0;background:var(--accent);color:white;
+padding:13px 17px;cursor:pointer
+}
+button.secondary{
+background:var(--soft);color:var(--text);
+border:1px solid var(--line)
+}
+button:active{opacity:.7}
+.full{width:100%;margin:5px 0}
+select,input,textarea{
+width:100%;padding:12px;border:1px solid var(--line);
+background:var(--bg);color:var(--text);margin:7px 0 12px
+}
+.progress{height:8px;background:var(--line);border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:var(--accent);width:0}
+.label{color:var(--accent);font-size:12px;letter-spacing:1.5px}
+.part-title{
+font-family:Georgia,serif;color:var(--gold);
+text-align:center;font-size:25px;padding:16px 0
+}
+.prayer{
+padding:15px 0;border-bottom:1px solid var(--line)
+}
+.prayer:last-child{border:0}
+.prayer h4{color:var(--accent);margin:0 0 7px;font-size:16px}
+.prayer p{white-space:pre-line}
+.mystery{
+background:var(--soft);padding:16px;border-radius:14px;margin:15px 0
+}
+.mystery h3{margin:4px 0 10px}
+.ave{padding:10px 0;border-bottom:1px dashed var(--line)}
+.ave b{color:var(--accent)}
+.hidden{display:none!important}
+.bottom{
+position:fixed;bottom:0;left:0;right:0;
+display:flex;justify-content:space-around;
+background:var(--card);border-top:1px solid var(--line);
+padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+z-index:5
+}
+.bottom button{background:none;color:var(--muted);font-size:11px;padding:5px}
+.bottom button span{display:block;font-size:21px}
+.bottom button.active{color:var(--accent)}
+.dayrow{
+display:flex;justify-content:space-between;align-items:center;
+gap:8px;border-bottom:1px solid var(--line);padding:9px 0
+}
+.dayrow button{padding:8px 12px}
+.rose{color:var(--gold);font-size:24px}
+a{color:var(--accent)}
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div>
-    <div class="eyebrow">Помпейська дев'ятниця</div>
-    <h1>54 дні з Марією</h1>
-  </div>
-  <button class="theme-btn" id="themeToggle" aria-label="Змінити тему">🌙</button>
+<header>
+<div class="symbol">✝</div>
+<h1>54 дні з Марією</h1>
+<p>ПОмПЕЙСЬКА ДЕВ'ЯТНИЦЯ</p>
 </header>
 
-<main class="container">
-  <!-- TAB 1: TODAY -->
-  <section id="tab-today">
-    <div class="hero-card">
-      <div class="hero-meta" id="heroMeta">ДЕНЬ 1 ІЗ 54 · ПРОХАННЯ</div>
-      <h2>54 дні з Марією</h2>
-      <p>Крок за кроком у молитві, довірі та вдячності. Повний текст усіх молитов на один день від початку до кінця.</p>
-      <button class="btn-gold" id="jumpToPrayerBtn">Читати молитву · День 1</button>
-    </div>
+<main>
 
-    <div class="card">
-      <div class="card-top">
-        <span class="small-label">Мій шлях</span>
-        <span class="pct" id="progressPct">0%</span>
-      </div>
-      <div class="path-title" id="progressCount">0 із 54 днів</div>
-      <div class="progress-track">
-        <div class="progress-fill" id="progressBar" style="width:0%"></div>
-      </div>
-      <p class="muted-note" id="pathInfo">Перші 27 днів (1–27) — прохальна частина. Наступні 27 днів (28–54) — подячна частина.</p>
-    </div>
+<section id="home">
+<div class="card center">
+<div class="rose">❀</div>
+<div class="label">ТВОЯ МОЛИТОВНА ПОДОРОЖ</div>
+<h2 id="homeDay">День 1 із 54</h2>
+<p id="homePhase" class="small">Прохальна частина</p>
+<div class="progress"><div id="bar"></div></div>
+<p id="progressText" class="small">Завершено 0 із 54 днів</p>
+<button class="full" onclick="openDay(currentDay)">Відкрити молитву</button>
+</div>
 
-    <div class="card" id="fullDayPrayerCard">
-      <div class="day-selector">
-        <label class="small-label" for="daySelect">День:</label>
-        <select id="daySelect"></select>
-      </div>
-      <div id="dayPrayerContainer"></div>
-      <button class="btn-gold" id="completeDayBtn" style="margin-top:16px;">Завершити цей день</button>
-    </div>
-  </section>
+<div class="card">
+<h3>Вибрати день</h3>
+<select id="daySelect" onchange="openDay(+this.value)"></select>
+<h3>Дата початку дев'ятниці</h3>
+<input type="date" id="startDate" onchange="saveStartDate()">
+<p class="small">Після вибору дати календар автоматично визначатиме номер кожного дня.</p>
+<button class="secondary full" onclick="todayDay()">Відкрити молитву на сьогодні</button>
+</div>
 
-  <!-- TAB 2: CALENDAR -->
-  <section id="tab-calendar" class="hidden">
-    <div class="card">
-      <div class="small-label">Календар 54 днів</div>
-      <p class="muted-note" style="margin-top:6px;">Оберіть день (1–54), щоб відкрити повний щоденний текст молитви або перевірити проходження.</p>
-      <div class="calendar-grid" id="calendarGrid"></div>
-    </div>
-  </section>
+<div class="card">
+<h3>Мій молитовний намір</h3>
+<p class="small">Запиши прохання, з яким проходиш усі 54 дні.</p>
+<textarea id="intention" rows="4" placeholder="Мій намір перед Богом і Пресвятою Богородицею..."></textarea>
+<button class="full" onclick="saveIntention()">Зберегти намір</button>
+</div>
 
-  <!-- TAB 3: PRAYERS -->
-  <section id="tab-prayers" class="hidden">
-    <div class="card">
-      <div class="small-label">Довідник молитов Помпейської дев'ятниці</div>
-      <p class="muted-note" style="margin-top:6px;">Усі щоденні молитви та таємниці вже розписані безпосередньо у тексті кожного дня на вкладці «Сьогодні».</p>
-    </div>
-  </section>
+<div class="card center">
+<h3>П'ять умов доброї молитви</h3>
+<p>1. Побожна й уважна молитва.</p>
+<p>2. Чисте сумління та прагнення до Сповіді і Причастя.</p>
+<p>3. Молитва з вірою.</p>
+<p>4. Згода з Божою волею.</p>
+<p>5. Витривалість у молитві.</p>
+</div>
+</section>
 
-  <!-- TAB 4: SETTINGS -->
-  <section id="tab-settings" class="hidden">
-    <div class="card">
-      <div class="small-label">Налаштування</div>
-      <div style="margin-top:10px;">
-        <label class="small-label" for="startDateInput">Дата початку дев'ятниці</label>
-        <input type="date" id="startDateInput" style="width:100%; margin-top:6px;">
-      </div>
-      <button class="btn-secondary" id="resetProgressBtn">Скинути прогрес проходження</button>
-    </div>
-  </section>
+<section id="reader" class="hidden">
+<div class="card">
+<div class="label" id="phaseLabel"></div>
+<h2 id="readerTitle"></h2>
+<p class="small" id="readerDate"></p>
+<button class="secondary" onclick="showPage('home')">← Головна</button>
+</div>
+<div id="prayers"></div>
+<div class="card center">
+<div class="rose">✿</div>
+<p>Дякую Тобі, Пресвята Богородице, за Твоє материнське заступництво.</p>
+<button class="full" onclick="finishDay()">✓ Завершити день</button>
+<p id="finishedMessage" class="small"></p>
+<button class="secondary full" onclick="previousDay()">← Попередній день</button>
+<button class="full" onclick="nextDay()">Наступний день →</button>
+</div>
+</section>
+
+<section id="calendarPage" class="hidden">
+<div class="card">
+<h2>Календар дев'ятниці</h2>
+<div id="calendarList"></div>
+</div>
+</section>
+
+<section id="settingsPage" class="hidden">
+<div class="card">
+<h2>Налаштування</h2>
+<button class="secondary full" onclick="toggleTheme()">☾ Темна / світла тема</button>
+<button class="secondary full" onclick="exportProgress()">Зберегти резервну копію прогресу</button>
+<button class="secondary full" onclick="resetProgress()">Скинути позначки днів</button>
+<p class="small">Дані зберігаються у пам'яті браузера на цьому пристрої.</p>
+<p class="small">Джерело молитов: <a href="https://www.pompeya.org.ua/jak_molytysia_devytnitsy" target="_blank">Помпейська дев'ятниця</a> та <a href="https://www.pompeya.org.ua/jak_molytysia_na_vervytsi" target="_blank">Як молитися на вервиці</a>.</p>
+</div>
+</section>
+
 </main>
 
-<nav class="bottom-nav">
-  <button class="nav-btn active" data-tab="today"><span class="nav-icon">⌂</span><span>Сьогодні</span></button>
-  <button class="nav-btn" data-tab="calendar"><span class="nav-icon">▦</span><span>Календар</span></button>
-  <button class="nav-btn" data-tab="prayers"><span class="nav-icon">📖</span><span>Молитовник</span></button>
-  <button class="nav-btn" data-tab="settings"><span class="nav-icon">⚙</span><span>Налаштування</span></button>
+<nav class="bottom">
+<button class="active" onclick="showPage('home')"><span>⌂</span>Головна</button>
+<button onclick="showCalendar()"><span>▦</span>Календар</button>
+<button onclick="openDay(currentDay)"><span>✝</span>Молитва</button>
+<button onclick="showPage('settingsPage')"><span>⚙</span>Налаштування</button>
 </nav>
 
 <script>
-const PARTS = {
-  joyful: {
-    name: "Радісна частина Розарію",
-    mysteries: [
-      { title: "1. Радісна таємниця — Благовіщення Пресвятій Діві Марії", text: "Роздум про сповіщення архангела Гавриїла та згоду Марії прийняти Божу волю." },
-      { title: "2. Радісна таємниця — Відвідини Марією святої Єлизавети", text: "Роздум про милосердну допомогу ближньому та радісну хвалу Бога." },
-      { title: "3. Радісна таємниця — Різдво Господа нашого Ісуса Христа", text: "Роздум про народження Спасителя у смиренному вифлеємському вертепі." },
-      { title: "4. Радісна таємниця — Стрітення Господнє у храмі", text: "Роздум про принесення Дитятка до храму та впізнання в Ньому Світла для народів." },
-      { title: "5. Радісна таємниця — Віднайдення Ісуса у храмі", text: "Роздум про пошуки Ісуса та Його перебування у справах Отця." }
-    ]
-  },
-  sorrowful: {
-    name: "Скорботна частина Розарію",
-    mysteries: [
-      { title: "1. Скорботна таємниця — Моління Ісуса в Гетсиманському саду", text: "Роздум про внутрішню боротьбу, молитву в тузі та довіру волі Отця." },
-      { title: "2. Скорботна таємниця — Бичування Ісуса", text: "Роздум про терпеливе прийняття страждань заради зцілення людських немочей." },
-      { title: "3. Скорботна таємниця — Увінчання Ісуса терням", text: "Роздум про покірність і любов Христа серед принижень." },
-      { title: "4. Скорботна таємниця — Несення Ісусом хреста", text: "Роздум про хресну дорогу та прийняття випробувань із вірою." },
-      { title: "5. Скорботна таємниця — Розп'яття і смерть Ісуса на хресті", text: "Роздум про віддання життя за спасіння та ввірення нас опіці Марії." }
-    ]
-  },
-  glorious: {
-    name: "Славна частина Розарію",
-    mysteries: [
-      { title: "1. Славна таємниця — Воскресіння Господа нашого Ісуса Христа", text: "Роздум про перемогу життя над смертю та надію воскресіння." },
-      { title: "2. Славна таємниця — Вознесіння Господнє на небо", text: "Роздум про піднесення Христа до Отця та обітницю духовної присутності." },
-      { title: "3. Славна таємниця — Зіслання Святого Духа на Апостолів і Марію", text: "Роздум про сходження Святого Духа, мудрість і духовну силу." },
-      { title: "4. Славна таємниця — Внебовзяття Пресвятої Діви Марії", text: "Роздум про завершення земного шляху Марії та Її небесну славу." },
-      { title: "5. Славна таємниця — Увінчання Марії на Царицю неба і землі", text: "Роздум про заступництво Марії як Цариці Святого Розарію." }
-    ]
-  },
-  luminous: {
-    name: "Світла частина Розарію",
-    mysteries: [
-      { title: "1. Світла таємниця — Хрещення Ісуса в Йордані", text: "Роздум про явлення Божого синівства та початок суспільного служіння Ісуса." },
-      { title: "2. Світла таємниця — Чудо в Кані Галилейській", text: "Роздум про заступництво Марії та довіру словам Христа." },
-      { title: "3. Світла таємниця — Проголошення Божого Царства і заклик до навернення", text: "Роздум про оновлення серця, прощення та віру в Євангеліє." },
-      { title: "4. Світла таємниця — Преображення Господнє на горі", text: "Роздум про відкриття Божої слави для зміцнення віри у випробуваннях." },
-      { title: "5. Світла таємниця — Установлення Євхаристії", text: "Роздум про дар Євхаристії як духовної поживи та єдності з Христом." }
-    ]
-  }
+"use strict";
+
+/* ======================================
+   ПОВНІ ТЕКСТИ МОЛИТОВ
+====================================== */
+
+const P={
+
+cross:
+"В ім'я Отця, і Сина, і Святого Духа. Амінь.",
+
+spirit:
+"Царю небесний, Утішителю, Душе істини, іже везді сий і вся ісполняяй, сокровище благих і жизни Подателю: прийди і вселися в ни і очисти ни от всякія скверни, і спаси, Блаже, душі наша.",
+
+creed:
+"Вірую в єдиного Бога Отця, Вседержителя, Творця неба і землі, всього видимого і невидимого. І в єдиного Господа Ісуса Христа, Сина Божого Єдинородного, від Отця родженого перед усіма віками. Світло від Світла, Бога істинного від Бога істинного, родженого, несотвореного, єдиносущного з Отцем, що через Нього все сталося. Він задля нас людей і нашого ради спасіння зійшов із небес, і воплотився від Духа Святого і Марії Діви, і став чоловіком. І був розп'ятий за нас при Понтійському Пилаті, і страждав, і був похований. І воскрес у третій день, згідно з Писанням. І вознісся на небо, і сидить праворуч Отця. І вдруге прийде зі славою судити живих і мертвих, а Його Царству не буде кінця. І в Духа Святого, Господа животворящого, що від Отця і Сина ісходить, що з Отцем і Сином рівнопоклоняємий і рівнославимий, що говорив через пророків. В єдину, святу, соборну й апостольську Церкву. Ісповідую одне хрещення на відпущення гріхів. Очікую воскресіння мертвих і життя майбутнього віку. Амінь.",
+
+our:
+"Отче наш, що єси на небесах, нехай святиться ім'я Твоє, нехай прийде Царство Твоє, нехай буде воля Твоя, як на небі, так і на землі. Хліб наш насущний дай нам сьогодні. І прости нам провини наші, як і ми прощаємо винуватцям нашим. І не введи нас у спокусу, але визволи нас від злого. Амінь.",
+
+hail:
+"Богородице Діво, радуйся, обрадованная Маріє, Господь з Тобою, благословенна Ти в женах і благословен Плод чрева Твоєго, яко родила єси Христа Спаса Ізбавителя душам нашим.",
+
+mary:
+"Свята Маріє, Мати Божа і Мати наша, молися за нами грішними тепер і в годині нашої смерті. Амінь.",
+
+glory:
+"Слава Отцю, і Сину, і Святому Духу, і нині і присно і во віки віков. Амінь.",
+
+gloryFather:
+"Слава Отцю, що нас сотворив, і нині і присно і во віки віков. Амінь.",
+
+glorySon:
+"Слава Сину, що нас відкупив, і нині і присно і во віки віков. Амінь.",
+
+glorySpirit:
+"Слава Святому Духу, що нас просвітив і в Святій Католицькій вірі утвердив, і нині і присно і во віки віков. Амінь.",
+
+jesus:
+"Ісусе наш, прости нам наші гріхи, захорони нас від пекельного вогню, провадь наші душі до неба, а вже найбільше тих, що потребують Твого милосердя.",
+
+closing:
+"О мій Ісусе, прости нам гріхи наші, спаси нас від вогню пекельного, приведи до неба всі душі, особливо ті, що найбільше потребують Твого милосердя. Амінь.",
+
+pope:
+"Отче наш, що єси на небесах, нехай святиться ім'я Твоє, нехай прийде Царство Твоє, нехай буде воля Твоя, як на небі, так і на землі. Хліб наш насущний дай нам сьогодні. І прости нам провини наші, як і ми прощаємо винуватцям нашим. І не введи нас у спокусу, але визволи нас від злого. Амінь.",
+
+thanksgiving:
+"Що я можу дати Тобі, о Царице, сповнена любові? Присвячую Тобі все своє життя, бажаючи, скільки стане сил, поширювати вшанування Тебе, о Діво Святої Вервиці з Помпеїв. Бо коли я попросив Тебе про допомогу, зійшла на мене благодать від Бога. Де б я не перебував, розповідатиму про милосердя, яке Ти до мене виявила; поширюватиму вшанування Святої Вервиці, даючи свідчення про те, як добре Ти повелася зі мною, аби такі недостойні, як я, грішники з упованням прибігали до Тебе. О, якби весь світ знав, яка Ти добра, яка милостива до стражденних, то всяке створіння прибігало б до Тебе! Амінь.",
+
+petition:
+"Згадай, о Всемилостива Помпейська Діво Святої Вервиці, що від віків не чувано, щоби Ти залишила того, хто під Твою опіку з Вервицею прибігав, у Тебе помочі благав, Твойого заступництва просив. О Мати Предвічного Слова, не погорди моїми словами, але через Твою Святу Вервицю і благовоління до святині в Помпеях вислухай моє прохання. Амінь.",
+
+queen:
+"Царице Святої Вервиці, молися за нас!",
+
+sub:
+"Під Твій милостивий покров прибігаємо, Свята Богородице. Молитов наших у потребах не відкинь, але від усяких небезпек завжди визволяй нас, єдина чиста і благословенна. Амінь."
 };
 
-const CORE_PARTS = ["joyful", "sorrowful", "glorious"];
-const ALL_PARTS = ["joyful", "sorrowful", "glorious", "luminous"];
+/* ======================================
+   15 ТАЇНСТВ
+   РОЗВАЖАННЯ — АВТОРСЬКІ КОРОТКІ
+   ДУХОВНІ РОЗДУМИ
+====================================== */
 
-function buildTenLines(labelText) {
-  const lines = [];
-  for (let i = 1; i <= 10; i++) {
-    lines.push(`${i}. ${labelText}`);
-  }
-  return lines.join("\n");
+const parts=[
+{
+name:"Радісні таїнства",
+items:[
+["Благовіщення Пречистій Діві Марії",
+"Марія приймає звістку Архангела Гавриїла зі смиренням і вірою. Вона не знає всіх майбутніх випробувань, але довіряє Богові. Просімо ласки приймати Божу волю і не боятися Його поклику."],
+["Відвідини Пречистою Дівою Марією святої Єлисавети",
+"Марія поспішає допомогти Єлисаветі. Її віра стає служінням і любов'ю до ближнього. Просімо щирого серця, готового допомагати іншим, не чекаючи винагороди."],
+["Народження Ісуса Христа у Вифлеємі",
+"Син Божий народжується у вбогій стаєнці. Марія і Йосиф приймають Його з любов'ю. Просімо простоти, покори та здатності знаходити Бога навіть у скромних обставинах."],
+["Жертвування Ісуса в Єрусалимській святині",
+"Марія і Йосиф приносять Дитятко Ісуса до храму. Симеон упізнає в Ньому Спасителя. Просімо посвячувати Богові своє життя, родину і всі наші наміри."],
+["Віднайдення Ісуса у святині",
+"Марія і Йосиф шукають Ісуса і знаходять Його у храмі. Просімо витривалості в молитві, любові до Божого слова і ласки завжди повертатися до Христа."]
+]
+},
+{
+name:"Страсні таїнства",
+items:[
+["Ісус Христос в Оливному саду кривавим потом заливався",
+"Ісус молиться в Гетсиманському саду і приймає волю Отця. Його серце сповнене скорботи, але любов перемагає страх. Просімо довіри Богові у важких випробуваннях."],
+["Ісуса Христа бичували",
+"Ісус терпить бичування заради спасіння людей. Роздумуймо про ціну нашого відкуплення. Просімо прощення гріхів, чистоти серця і сили відмовлятися від зла."],
+["Ісуса Христа коронували терновим вінцем",
+"Невинного Ісуса принижують і висміюють. Він терпить без ненависті. Просімо смирення, лагідності та сили не відповідати злом на зло."],
+["Ісус Христос ніс хрест на гору Голгофту",
+"Ісус несе важкий хрест дорогою до Голготи. Він приймає страждання заради любові до людей. Просімо терпеливості та мужності нести власні життєві хрести."],
+["Ісуса Христа розіп'яли і Він помер на хресті",
+"Ісус віддає Своє життя за спасіння світу. Навіть на хресті Він виявляє милосердя. Просімо любові, прощення і довіри до Божого милосердя."]
+]
+},
+{
+name:"Славні таїнства",
+items:[
+["Ісус Христос воскрес із мертвих",
+"Христос перемагає смерть і дарує світові надію на вічне життя. Просімо живої віри, радості Воскресіння та сили відмовитися від гріха."],
+["Ісус Христос вознісся на небо",
+"Ісус возноситься до Отця, відкриваючи нам дорогу до небесного Царства. Просімо пам'ятати про вічні цінності та спрямовувати до Бога свої думки й учинки."],
+["Зіслання Святого Духа на апостолів",
+"Святий Дух сходить на апостолів і наповнює їх мужністю. Просімо Його світла, мудрості, сили та дару щиро свідчити про Христа."],
+["Внебовзяття Пресвятої Діви Марії",
+"Марія прийнята до небесної слави. Вона є знаком надії для всіх вірних. Просімо Її материнського заступництва і ласки залишатися вірними Богові."],
+["Увінчання Пресвятої Діви Марії на Царицю неба і землі",
+"Марія прославлена як Цариця неба і землі. Вона веде нас до Свого Сина. Просімо, щоб Її приклад допомагав нам жити у вірі, покорі та любові."]
+]
+}
+];
+
+/* ======================================
+   ГЕНЕРАЦІЯ ПОВНОГО ТЕКСТУ МОЛИТВИ
+====================================== */
+
+function esc(s){
+return String(s).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 }
 
-const TEN_HAIL_MARY_SLOTS = buildTenLines("Молитва «Радуйся, Маріє» (десятка)");
-
-const OPENING_BLOCK = `Хресне знамення на початок молитви.
-Молитва «Вірую» (Символ віри).
-Один раз молитва «Отче наш».
-Тричі молитва «Радуйся, Маріє» (за віру, надію та любов).
-Молитва «Слава Отцю».
-Особистий намір на всю дев'ятницю та жертвування частини Розарію на честь Цариці Святого Розарію.`;
-
-const PETITION_CLOSING = `Молитва прохання Помпейської дев'ятниці (проголошується у перші 27 днів після кожної частини Розарію із довірою до заступництва Марії).`;
-
-const THANKS_CLOSING = `Молитва подяки Помпейської дев'ятниці (проголошується з 28-го по 54-й день після кожної частини Розарію як свідчення вдячності та присвяти).`;
-
-const ENDING_BLOCK = `Трикратне звернення: «Царице Святого Розарію, молися за нас!».
-Заключна молитва під материнський покров Богородиці та завершальне хресне знамення.`;
-
-function buildDayFullText(day) {
-  const isPetition = day <= 27;
-  const novenaIndex = isPetition ? Math.floor((day - 1) / 9) + 1 : Math.floor((day - 28) / 9) + 1;
-  const dayInNovena = isPetition ? ((day - 1) % 9) + 1 : ((day - 28) % 9) + 1;
-  const phaseLabel = isPetition ? "ПРОХАННЯ (1–27 ДНІ)" : "ПОДЯКА (28–54 ДНІ)";
-  const novenaTitle = isPetition
-    ? `Прохальна частина · Дев'ятниця ${novenaIndex} із 3 (день ${dayInNovena} із 9)`
-    : `Подячна частина · Дев'ятниця ${novenaIndex} із 3 (день ${dayInNovena} із 9)`;
-
-  const activeClosing = isPetition ? PETITION_CLOSING : THANKS_CLOSING;
-  const closingHeading = isPetition
-    ? "Молитва прохання (після частини Розарію)"
-    : "Молитва подяки (після частини Розарію)";
-
-  const partsToPray = isPetition ? CORE_PARTS : ALL_PARTS;
-
-  const rosaryBlocksHtml = partsToPray.map((partKey, idx) => {
-    const part = PARTS[partKey];
-    const mysteriesHtml = part.mysteries.map(m => `
-      <div class="mystery-block">
-        <div class="mystery-title">${m.title}</div>
-        <div class="mystery-meditation">${m.text}</div>
-        <div class="mystery-order"><strong>Отче наш:</strong> Проголошується 1 раз на початок десятки.
-
-<strong>Десять «Радуйся, Маріє»:</strong>
-${TEN_HAIL_MARY_SLOTS}
-
-<strong>Слава Отцю:</strong> Проголошується 1 раз після десятки.
-<strong>О мій Ісусе:</strong> Проголошується 1 раз після кожної десятки.</div>
-      </div>
-    `).join("");
-
-    return `
-      <div class="prayer-section-title">Частина ${idx + 1}: ${part.name}</div>
-      <p class="prayer-text">Жертвування цієї частини Розарію на честь Цариці Святого Розарію.</p>
-      ${mysteriesHtml}
-      <div class="prayer-section-title">${closingHeading}</div>
-      <p class="prayer-text">${activeClosing}</p>
-      <div class="prayer-section-title">Завершення частини</div>
-      <p class="prayer-text">${ENDING_BLOCK}</p>
-    `;
-  }).join("");
-
-  return {
-    day,
-    phaseLabel,
-    novenaTitle,
-    html: `
-      <span class="status-badge">ДЕНЬ ${day} ІЗ 54 · ${phaseLabel}</span>
-      <div class="path-title" style="font-size:18px; margin-bottom:4px;">${novenaTitle}</div>
-      <p class="muted-note" style="margin-bottom:10px;">${isPetition
-        ? "Повний послідовний порядок читання на день: вступні молитви, три частини Розарію (Радісна, Скорботна, Славна) та молитва прохання."
-        : "Повний послідовний порядок читання на день: вступні молитви, чотири частини Розарію (Радісна, Скорботна, Славна, Світла) та молитва подяки."
-      }</p>
-
-      <div class="prayer-section-title">Початковий чин дня</div>
-      <p class="prayer-text">${OPENING_BLOCK}</p>
-
-      ${rosaryBlocksHtml}
-    `
-  };
+function prayer(title,text){
+return `<div class="prayer"><h4>${esc(title)}</h4><p>${esc(text)}</p></div>`;
 }
 
-const STORAGE_KEY = "pompeii_54_state_v3";
-const defaultState = {
-  completedDays: [],
-  currentDay: 1,
-  dark: false,
-  startDate: new Date().toISOString().slice(0, 10)
-};
-
-let state = loadState();
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
-  } catch (e) {
-    return { ...defaultState };
-  }
+function tenHail(){
+let html="";
+for(let i=1;i<=10;i++){
+html+=`<div class="ave">
+<b>Богородице Діво — молитва ${i} з 10</b>
+<p>${esc(P.hail)}</p>
+</div>`;
 }
-function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+return html;
 }
 
-function renderAll() {
-  document.body.classList.toggle("dark", !!state.dark);
-  document.getElementById("themeToggle").textContent = state.dark ? "☀️" : "🌙";
-
-  const day = state.currentDay;
-  const plan = buildDayFullText(day);
-  const doneCount = state.completedDays.length;
-  const pct = Math.round((doneCount / 54) * 100);
-
-  document.getElementById("heroMeta").textContent = `ДЕНЬ ${day} ІЗ 54 · ${plan.phaseLabel}`;
-  document.getElementById("jumpToPrayerBtn").textContent = `Читати молитву · День ${day}`;
-  document.getElementById("progressPct").textContent = `${pct}%`;
-  document.getElementById("progressCount").textContent = `${doneCount} із 54 днів`;
-  document.getElementById("progressBar").style.width = `${pct}%`;
-
-  const daySelect = document.getElementById("daySelect");
-  daySelect.innerHTML = "";
-  for (let d = 1; d <= 54; d++) {
-    const opt = document.createElement("option");
-    const mark = state.completedDays.includes(d) ? " ✓" : "";
-    opt.value = d;
-    opt.textContent = `День ${d} із 54 (${d <= 27 ? "Прохання" : "Подяка"})${mark}`;
-    if (d === day) opt.selected = true;
-    daySelect.appendChild(opt);
-  }
-
-  document.getElementById("dayPrayerContainer").innerHTML = plan.html;
-
-  const isDone = state.completedDays.includes(day);
-  const completeBtn = document.getElementById("completeDayBtn");
-  completeBtn.textContent = isDone ? `День ${day} завершено ✓ (зняти відмітку)` : `Завершити день ${day}`;
-
-  const grid = document.getElementById("calendarGrid");
-  grid.innerHTML = "";
-  for (let d = 1; d <= 54; d++) {
-    const pill = document.createElement("button");
-    pill.className = "day-pill";
-    if (state.completedDays.includes(d)) pill.classList.add("done");
-    if (d === day) pill.classList.add("active");
-    pill.textContent = d;
-    pill.onclick = () => {
-      state.currentDay = d;
-      saveState();
-      switchTab("today");
-      renderAll();
-      document.getElementById("fullDayPrayerCard").scrollIntoView({ behavior: "smooth" });
-    };
-    grid.appendChild(pill);
-  }
-
-  document.getElementById("startDateInput").value = state.startDate || defaultState.startDate;
+function decade(mystery,index){
+let html=`<div class="mystery">
+<h3>${index+1}. ${esc(mystery[0])}</h3>
+<p><b>Розважання:</b> ${esc(mystery[1])}</p>
+${prayer("На великому зернятку — Слава Отцю і Сину і Святому Духу",P.glory)}
+${prayer("Розважмо таїнство", "Роздумаймо над подією: "+mystery[0]+".")}
+${prayer("Молитва Ісусу",P.jesus)}
+${prayer("Отче наш",P.our)}
+${tenHail()}
+${prayer("Після десяти малих зерняток",P.mary)}
+</div>`;
+return html;
 }
 
-function switchTab(tabName) {
-  ["today", "calendar", "prayers", "settings"].forEach(t => {
-    document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
-  });
-  document.querySelectorAll(".nav-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.tab === tabName);
-  });
-}
-
-document.getElementById("themeToggle").onclick = () => {
-  state.dark = !state.dark;
-  saveState();
-  renderAll();
-};
-
-document.getElementById("jumpToPrayerBtn").onclick = () => {
-  document.getElementById("fullDayPrayerCard").scrollIntoView({ behavior: "smooth" });
-};
-
-document.getElementById("daySelect").onchange = (e) => {
-  state.currentDay = Number(e.target.value);
-  saveState();
-  renderAll();
-};
-
-document.getElementById("completeDayBtn").onclick = () => {
-  const d = state.currentDay;
-  if (state.completedDays.includes(d)) {
-    state.completedDays = state.completedDays.filter(x => x !== d);
-  } else {
-    state.completedDays.push(d);
-    if (d < 54) state.currentDay = d + 1;
-  }
-  saveState();
-  renderAll();
-};
-
-document.getElementById("startDateInput").onchange = (e) => {
-  state.startDate = e.target.value;
-  saveState();
-};
-
-document.getElementById("resetProgressBtn").onclick = () => {
-  state.completedDays = [];
-  state.currentDay = 1;
-  saveState();
-  renderAll();
-};
-
-document.querySelectorAll(".nav-btn").forEach(btn => {
-  btn.onclick = () => switchTab(btn.dataset.tab);
+function buildPart(part){
+let html=`<div class="card">
+<div class="part-title">${esc(part.name)}</div>`;
+part.items.forEach((m,i)=>{
+html+=decade(m,i);
 });
+html+=`</div>`;
+return html;
+}
 
-renderAll();
+function buildBeginning(){
+return `<div class="card">
+<div class="part-title">Початкові молитви</div>
+${prayer("Хресне знамення",P.cross)}
+${prayer("На хрестику — Царю небесний",P.spirit)}
+${prayer("На великому зернятку — Вірую",P.creed)}
+${prayer("На першому малому зернятку — Слава Отцю",P.gloryFather)}
+${prayer("Богородице Діво",P.hail)}
+${prayer("На другому малому зернятку — Слава Сину",P.glorySon)}
+${prayer("Богородице Діво",P.hail)}
+${prayer("На третьому малому зернятку — Слава Святому Духу",P.glorySpirit)}
+${prayer("Богородице Діво",P.hail)}
+</div>`;
+}
+
+function buildEnding(day){
+let special=day<=27?P.petition:P.thanksgiving;
+let title=day<=27?
+"Молитва прохання Помпейської дев'ятниці":
+"Молитва подяки Помпейської дев'ятниці";
+
+return `<div class="card">
+<div class="part-title">Завершення Вервиці</div>
+${prayer("У наміренні Святішого Отця — Отче наш",P.pope)}
+${prayer("Богородице Діво",P.hail)}
+${prayer("Слава Отцю",P.glory)}
+${prayer("І нині",P.glory)}
+${prayer(title,special)}
+${prayer("Заклик до Пресвятої Богородиці",P.queen)}
+${prayer("Хресне знамення",P.cross)}
+</div>`;
+}
+
+function buildDay(day){
+let html=buildBeginning();
+parts.forEach(part=>html+=buildPart(part));
+html+=buildEnding(day);
+return html;
+}
+
+/* ======================================
+   ДАТИ, ДНІ, ПРОГРЕС
+====================================== */
+
+let currentDay=1;
+
+function completed(){
+try{return JSON.parse(localStorage.getItem("maryDone")||"[]")}
+catch(e){return []}
+}
+
+function updateProgress(){
+let done=completed();
+let count=done.length;
+document.getElementById("bar").style.width=(count/54*100)+"%";
+document.getElementById("progressText").textContent=
+`Завершено ${count} із 54 днів`;
+document.getElementById("homeDay").textContent=
+`День ${currentDay} із 54`;
+document.getElementById("homePhase").textContent=
+currentDay<=27?"Прохальна частина":"Подячна частина";
+}
+
+function openDay(day){
+currentDay=Math.max(1,Math.min(54,day));
+showPage("reader");
+document.getElementById("readerTitle").textContent=
+`День ${currentDay} із 54`;
+document.getElementById("phaseLabel").textContent=
+currentDay<=27?"ПРОХАЛЬНА ЧАСТИНА — ДНІ 1–27":
+"ПОДЯЧНА ЧАСТИНА — ДНІ 28–54";
+document.getElementById("readerDate").textContent=
+getDayDate(currentDay);
+document.getElementById("prayers").innerHTML=buildDay(currentDay);
+document.getElementById("daySelect").value=currentDay;
+document.getElementById("finishedMessage").textContent=
+completed().includes(currentDay)?
+"✓ Цей день позначений як завершений.":"";
+window.scrollTo(0,0);
+updateProgress();
+}
+
+function finishDay(){
+let done=completed();
+if(!done.includes(currentDay)){
+done.push(currentDay);
+done.sort((a,b)=>a-b);
+localStorage.setItem("maryDone",JSON.stringify(done));
+}
+document.getElementById("finishedMessage").textContent=
+"✓ День завершено. Нехай Пресвята Богородиця заступається за тебе!";
+updateProgress();
+}
+
+function nextDay(){
+if(currentDay<54)openDay(currentDay+1);
+else alert("Ти завершила всі 54 дні Помпейської дев'ятниці. Дякуй Богові!");
+}
+
+function previousDay(){
+if(currentDay>1)openDay(currentDay-1);
+}
+
+function showPage(id){
+["home","reader","calendarPage","settingsPage"].forEach(x=>
+document.getElementById(x).classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+document.querySelectorAll(".bottom button").forEach(b=>b.classList.remove("active"));
+window.scrollTo(0,0);
+if(id==="home")updateProgress();
+}
+
+function showCalendar(){
+showPage("calendarPage");
+let html="";
+let done=completed();
+for(let i=1;i<=54;i++){
+html+=`<div class="dayrow">
+<div>
+<b>День ${i}</b>
+<div class="small">${i<=27?"Прохальна":"Подячна"}</div>
+</div>
+<span>${done.includes(i)?"✓":"○"}</span>
+<button onclick="openDay(${i})">Читати</button>
+</div>`;
+}
+document.getElementById("calendarList").innerHTML=html;
+}
+
+/* ======================================
+   КАЛЕНДАР ВІД ДАТИ ПОЧАТКУ
+====================================== */
+
+function dateOnly(s){
+return new Date(s+"T12:00:00");
+}
+
+function isoDate(d){
+return d.getFullYear()+"-"+
+String(d.getMonth()+1).padStart(2,"0")+"-"+
+String(d.getDate()).padStart(2,"0");
+}
+
+function saveStartDate(){
+localStorage.setItem("maryStart",document.getElementById("startDate").value);
+}
+
+function getDayDate(day){
+let start=localStorage.getItem("maryStart");
+if(!start)return "Дата початку ще не вибрана";
+let d=dateOnly(start);
+d.setDate(d.getDate()+day-1);
+return d.toLocaleDateString("uk-UA",{
+day:"numeric",month:"long",year:"numeric"
+});
+}
+
+function todayDay(){
+let start=localStorage.getItem("maryStart");
+if(!start){
+alert("Спочатку обери дату початку дев'ятниці.");
+return;
+}
+let a=dateOnly(start);
+let b=new Date();
+b.setHours(12,0,0,0);
+let diff=Math.floor((b-a)/86400000)+1;
+if(diff<1||diff>54){
+alert("Сьогодні не входить у вибраний період 54 днів.");
+return;
+}
+openDay(diff);
+}
+
+/* ======================================
+   НАЛАШТУВАННЯ І ЗБЕРЕЖЕННЯ
+====================================== */
+
+function toggleTheme(){
+document.body.classList.toggle("dark");
+localStorage.setItem("maryTheme",
+document.body.classList.contains("dark")?"dark":"light");
+}
+
+function saveIntention(){
+localStorage.setItem("maryIntention",
+document.getElementById("intention").value);
+alert("Намір збережено.");
+}
+
+function resetProgress(){
+if(confirm("Скинути позначки всіх завершених днів?")){
+localStorage.removeItem("maryDone");
+updateProgress();
+showPage("home");
+}
+}
+
+function exportProgress(){
+let data={
+completed:completed(),
+startDate:localStorage.getItem("maryStart"),
+intention:localStorage.getItem("maryIntention")
+};
+let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+let url=URL.createObjectURL(blob);
+let a=document.createElement("a");
+a.href=url;
+a.download="moia-pompeiska-devyatnytsia.json";
+a.click();
+URL.revokeObjectURL(url);
+}
+
+/* ======================================
+   ЗАПУСК
+====================================== */
+
+const selector=document.getElementById("daySelect");
+for(let i=1;i<=54;i++){
+let o=document.createElement("option");
+o.value=i;
+o.textContent="День "+i;
+selector.appendChild(o);
+}
+
+document.getElementById("startDate").value=
+localStorage.getItem("maryStart")||"";
+document.getElementById("intention").value=
+localStorage.getItem("maryIntention")||"";
+
+if(localStorage.getItem("maryTheme")==="dark"){
+document.body.classList.add("dark");
+}
+
+updateProgress();
+
 </script>
 </body>
 </html>
