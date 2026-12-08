@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="54 дні з Марією" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <title>54 дні з Марією</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-alt: #eef1f5;
+      --navy: #162b49;
+      --navy-soft: #223f69;
+      --gold: #c8a252;
+      --gold-bg: #f8f1e1;
+      --text: #18202c;
+      --muted: #5d6878;
+      --border: #e2e6ec;
+      --done-bg: #e6f4ea;
+      --done-text: #1e6b38;
+      --shadow: 0 8px 24px rgba(22, 43, 73, 0.08);
+    }
+
+    body.dark {
+      --bg: #0e1520;
+      --surface: #172132;
+      --surface-alt: #1f2c42;
+      --navy: #0c1420;
+      --navy-soft: #1d3252;
+      --gold: #d4b062;
+      --gold-bg: #2b2415;
+      --text: #eef2f7;
+      --muted: #9aa7b8;
+      --border: #28364d;
+      --done-bg: #183624;
+      --done-text: #6ee79b;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    header.topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: calc(16px + env(safe-area-inset-top)) 20px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.78;
+      margin-bottom: 3px;
+    }
+
+    .topbar-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .theme-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-meta {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      line-height: 1.2;
+    }
+
+    .hero-sub {
+      margin: 0 0 18px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: rgba(255,255,255,0.86);
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--gold);
+      color: #151c26;
+      font-weight: 700;
+      font-size: 15px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .progress-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .progress-count {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .badge-pct {
+      background: var(--gold-bg);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .bar-track {
+      height: 9px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--gold);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .prayer-box {
+      margin-top: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .prayer-section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 14px 0 6px;
+      color: var(--gold);
+    }
+
+    .prayer-text {
+      font-size: 15px;
+      line-height: 1.6;
+      white-space: pre-line;
+      margin: 0;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .day-cell {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 4px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .day-cell.done {
+      background: var(--done-bg);
+      color: var(--done-text);
+      border-color: transparent;
+    }
+
+    .day-cell.current {
+      outline: 2px solid var(--gold);
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: flex; flex-direction: column; gap: 14px; }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding-bottom: env(safe-area-inset-bottom);
+      z-index: 20;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 10px 4px;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--gold);
+    }
+
+    .nav-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="topbar-eyebrow">Помпейська дев'ятниця</div>
+      <h1 class="topbar-title">54 дні з Марією</h1>
+    </div>
+    <button class="theme-btn" id="themeToggle" aria-label="Змінити тему">☾</button>
+  </header>
+
+  <main>
+    <!-- ВКЛАДКА: СЬОГОДНІ -->
+    <section id="tab-today" class="tab-pane active">
+      <div class="hero-card">
+        <div class="hero-meta" id="heroStage">ДЕНЬ 1 ІЗ 54 · ПРОХАННЯ</div>
+        <h2 class="hero-title">54 дні з Марією</h2>
+        <p class="hero-sub">Крок за кроком у молитві, довірі та вдячності.</p>
+        <button class="btn-gold" id="startOrReadBtn">Розпочати молитву</button>
+      </div>
+
+      <div class="card">
+        <div class="progress-top">
+          <div>
+            <div class="progress-label">Мій шлях</div>
+            <div class="progress-count" id="progressText">0 із 54 днів</div>
+          </div>
+          <span class="badge-pct" id="progressPct">0%</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" id="progressBar"></div>
+        </div>
+        <p class="muted" id="scheduleHint">Перші 27 днів — молитва прохання. Наступні 27 днів — молитва подяки.</p>
+      </div>
+
+      <div class="card prayer-box" id="prayerCard" style="display:none;">
+        <div class="progress-label" id="activeDayHeading">День 1</div>
+        <div class="prayer-section-title" id="dailyReflectionTitle">Роздум на день</div>
+        <p class="prayer-text" id="dailyReflectionText"></p>
+
+        <div class="prayer-section-title" id="closingPrayerTitle">Заключна молитва</div>
+        <p class="prayer-text" id="closingPrayerText"></p>
+
+        <div style="margin-top:18px;">
+          <button class="btn-gold" id="completeDayBtn">Завершити цей день</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА: КАЛЕНДАР -->
+    <section id="tab-calendar" class="tab-pane">
+      <div class="card">
+        <div class="progress-label">Календар 54 днів</div>
+        <p class="muted" style="margin-top:6px;">Натисніть на день, щоб позначити його виконаним або відкрити текст.</p>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА: МОЛИТОВНИК -->
+    <section id="tab-prayers" class="tab-pane">
+      <div class="card">
+        <div class="progress-label">Молитовник</div>
+        <div class="prayer-section-title">Молитва прохання (дні 1–27)</div>
+        <p class="prayer-text">Пресвята Діво Розарію з Помпеїв, Мати милосердя, припадаю до Твоїх стіп з довірою та надією...</p>
+
+        <div class="prayer-section-title">Молитва подяки (дні 28–54)</div>
+        <p class="prayer-text">О Маріє, Царице Святого Розарію, складаю Тобі щиру подяку за кожну милість, підтримку та мир у серці...</p>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА: НАЛАШТУВАННЯ -->
+    <section id="tab-settings" class="tab-pane">
+      <div class="card">
+        <div class="progress-label">Налаштування</div>
+        <p class="muted" style="margin:8px 0 14px;">Прогрес зберігається локально у пам'яті цього пристрою.</p>
+        <button class="btn-secondary" id="resetBtn">Почати заново (скинути прогрес)</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="tab-today">
+      <span class="nav-icon">⌂</span>
+      <span>Сьогодні</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-calendar">
+      <span class="nav-icon">▦</span>
+      <span>Календар</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-prayers">
+      <span class="nav-icon">📖</span>
+      <span>Молитовник</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-settings">
+      <span class="nav-icon">⚙</span>
+      <span>Налаштування</span>
+    </button>
+  </nav>
+
+  <script>
+    const TOTAL_DAYS = 54;
+    const STORAGE_KEY = "pompeii_54_state_v1";
+
+    const defaultState = {
+      started: false,
+      startDate: null,
+      completedDays: [],
+      currentDay: 1,
+      dark: false
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getStageLabel(day) {
+      return day <= 27 ? "ПРОХАННЯ" : "ПОДЯКА";
+    }
+
+    function render() {
+      document.body.classList.toggle("dark", Boolean(state.dark));
+      document.getElementById("themeToggle").textContent = state.dark ? "☀" : "☾";
+
+      const doneCount = state.completedDays.length;
+      const pct = Math.round((doneCount / TOTAL_DAYS) * 100);
+      const day = Math.min(Math.max(state.currentDay || 1, 1), TOTAL_DAYS);
+      const stage = getStageLabel(day);
+
+      document.getElementById("heroStage").textContent = `ДЕНЬ ${day} ІЗ 54 · ${stage}`;
+      document.getElementById("progressText").textContent = `${doneCount} із ${TOTAL_DAYS} днів`;
+      document.getElementById("progressPct").textContent = `${pct}%`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+
+      const btn = document.getElementById("startOrReadBtn");
+      btn.textContent = state.started ? `Читати молитву · День ${day}` : "Розпочати молитву";
+
+      if (state.startDate) {
+        document.getElementById("scheduleHint").textContent =
+          `Початок: ${state.startDate}. Перші 27 днів — прохання, наступні 27 днів — подяка.`;
+      }
+
+      document.getElementById("activeDayHeading").textContent = `День ${day} із 54 (${stage})`;
+      document.getElementById("dailyReflectionText").textContent =
+        `Сьогоднішній крок у молитві (день ${day}). Поруч із Марією довірте свої думки, спокій та намір цього дня.`;
+
+      document.getElementById("closingPrayerText").textContent =
+        day <= 27
+          ? "Молитва прохання: Пресвята Діво Розарію з Помпеїв, вислухай моє прохання та веди мене дорогою довіри."
+          : "Молитва подяки: Пресвята Діво Розарію з Помпеїв, дякую за кожну милість і світло на цьому шляху.";
+
+      renderCalendar();
+      saveState();
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById("calendarGrid");
+      grid.innerHTML = "";
+      for (let d = 1; d <= TOTAL_DAYS; d++) {
+        const cell = document.createElement("button");
+        cell.className = "day-cell";
+        if (state.completedDays.includes(d)) cell.classList.add("done");
+        if (d === state.currentDay) cell.classList.add("current");
+        cell.textContent = d;
+        cell.addEventListener("click", () => {
+          state.started = true;
+          state.currentDay = d;
+          document.getElementById("prayerCard").style.display = "block";
+          switchTab("tab-today");
+          render();
+        });
+        grid.appendChild(cell);
+      }
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tabId);
+      });
+    }
+
+    document.getElementById("startOrReadBtn").addEventListener("click", () => {
+      if (!state.started) {
+        state.started = true;
+        state.startDate = new Date().toLocaleDateString("uk-UA");
+      }
+      document.getElementById("prayerCard").style.display = "block";
+      render();
+      document.getElementById("prayerCard").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("completeDayBtn").addEventListener("click", () => {
+      const d = state.currentDay;
+      if (!state.completedDays.includes(d)) {
+        state.completedDays.push(d);
+      }
+      if (d < TOTAL_DAYS) {
+        state.currentDay = d + 1;
+      }
+      render();
+    });
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      state.dark = !state.dark;
+      render();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state = { ...defaultState, dark: state.dark };
+      document.getElementById("prayerCard").style.display = "none";
+      render();
+    });
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    render();
+  </script>
+</body>
+</html>
