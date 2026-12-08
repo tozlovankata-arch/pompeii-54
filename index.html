@@ -5,20 +5,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f5f0e8" />
+  <meta name="theme-color" content="#f5efe6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Вервиця" />
-  <title>Як молитися на вервиці — УГКЦ</title>
+  <meta name="apple-mobile-web-app-title" content="54 дні з Марією" />
+  <!-- Покладіть вашу картинку поруч з index.html у ту саму папку та назвіть icon-54.png (або змініть назву нижче на точну) -->
+  <link rel="apple-touch-icon" href="icon-54.png" />
+  <link rel="icon" type="image/png" href="icon-54.png" />
+  <title>54 дні з Марією — Вервиця (УГКЦ)</title>
   <style>
     :root {
-      --bg: #f6f2ea;
-      --card: #fffdf9;
-      --text: #221f1c;
-      --muted: #696055;
-      --accent: #7a5636;
-      --accent-soft: #efe5d8;
-      --border: #e5ddd0;
-      --success: #3c694a;
+      --bg: #f6f0e6;
+      --surface: #fffdf9;
+      --surface-soft: #f5eee3;
+      --text: #221d1a;
+      --muted: #6f655b;
+      --plum: #7a4d73;
+      --plum-soft: #efe3ed;
+      --gold: #a67c37;
+      --border: #e6ddd0;
+      --done: #3e6b4c;
+      --nav-bg: #fffdf9;
+      --font-scale: 1;
+    }
+
+    body.dark {
+      --bg: #171412;
+      --surface: #221d1a;
+      --surface-soft: #2b2420;
+      --text: #f5efe6;
+      --muted: #b5a99c;
+      --plum: #9c6894;
+      --plum-soft: #362534;
+      --gold: #c99b4e;
+      --border: #382f2a;
+      --done: #5ea373;
+      --nav-bg: #1e1916;
     }
 
     * {
@@ -31,159 +52,353 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.56;
-      padding: 16px 14px 44px;
+      line-height: 1.58;
+      padding: 20px 14px 96px;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .app {
-      max-width: 700px;
+      max-width: 580px;
       margin: 0 auto;
     }
 
-    header {
+    .top-brand {
       text-align: center;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
-    header h1 {
+    .cover-preview {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 10px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid var(--plum-soft);
+      box-shadow: 0 4px 14px rgba(122, 77, 115, 0.18);
+      background: var(--plum-soft);
+    }
+
+    .cover-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .top-brand h1 {
       margin: 0;
-      font-size: 1.65rem;
-      font-weight: 700;
-    }
-
-    header p {
-      margin: 5px 0 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .controls {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      margin-bottom: 14px;
-      display: grid;
-      gap: 10px;
-    }
-
-    .row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    select, button {
-      font-family: inherit;
-      font-size: 0.92rem;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 8px 12px;
-      cursor: pointer;
-    }
-
-    select {
-      flex: 1;
-      min-width: 220px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.95rem;
       font-weight: 500;
     }
 
-    button.primary {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-
-    button.soft {
-      background: var(--accent-soft);
-      border-color: #dfd0bc;
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    .day-hint {
-      font-size: 0.85rem;
+    .subtitle {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--muted);
     }
 
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 10px rgba(34, 31, 28, 0.03);
+      border-radius: 22px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 18px rgba(34, 29, 26, 0.04);
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 0.78rem;
+    .journey-head {
+      text-align: center;
+    }
+
+    .flower {
+      color: var(--gold);
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .kicker {
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .day-big {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.7rem;
       font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 3px 9px;
+      margin: 0 0 4px;
+    }
+
+    .part-label {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .progress-track {
+      height: 7px;
       border-radius: 999px;
+      background: var(--plum-soft);
+      overflow: hidden;
+      margin: 0 auto 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--plum);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .completed-text {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      background: var(--plum);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 13px 16px;
+      cursor: pointer;
+    }
+
+    .btn-soft {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 500;
+      padding: 12px 16px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-mini {
+      border: none;
+      border-radius: 11px;
+      background: var(--plum);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+
+    .btn-outline-mini {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 7px 11px;
+      cursor: pointer;
+    }
+
+    .field-label {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.2rem;
       margin-bottom: 8px;
     }
 
-    .card h2 {
-      margin: 0 0 8px;
-      font-size: 1.15rem;
-    }
-
-    .mystery-box {
-      background: #faf6ef;
-      border-left: 3px solid var(--accent);
-      padding: 10px 12px;
-      border-radius: 8px;
-      margin: 10px 0 12px;
-      font-weight: 600;
-    }
-
-    .prayer-text {
-      white-space: pre-line;
+    select, input[type="date"], input[type="time"] {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 13px;
+      padding: 11px 13px;
+      font-family: inherit;
       font-size: 0.98rem;
-      margin: 8px 0;
     }
 
-    .note-box {
-      background: #f9f6f0;
-      border: 1px dashed #d8cbb8;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-top: 10px;
+    .guide-box {
+      background: var(--surface-soft);
+      border-radius: 15px;
+      padding: 13px 14px;
+      margin-bottom: 16px;
     }
 
-    .sub-block {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .sub-title {
-      font-size: 0.84rem;
+    .guide-title {
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .guide-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
       color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .guide-list li {
       margin-bottom: 4px;
     }
 
-    .counter-row {
+    .reminder-banner {
+      background: var(--plum-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .cal-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.45rem;
+      margin: 0 0 12px;
+    }
+
+    .cal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 2px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cal-row:last-child {
+      border-bottom: none;
+    }
+
+    .cal-day-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .cal-day-sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .check-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--text);
+      background: transparent;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .check-btn.done {
+      border-color: var(--done);
+      background: var(--done);
+    }
+
+    .prayer-section-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      color: var(--plum);
+      text-align: center;
+      margin: 0 0 14px;
+    }
+
+    .step-heading {
+      color: var(--plum);
+      font-weight: 700;
+      font-size: calc(1.02rem * var(--font-scale));
+      margin: 14px 0 6px;
+    }
+
+    .step-heading:first-child {
+      margin-top: 0;
+    }
+
+    .prayer-body {
+      white-space: pre-line;
+      font-size: calc(1rem * var(--font-scale));
+    }
+
+    .repeated-list {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--surface-soft);
+      border-radius: 12px;
+    }
+
+    .repeated-item {
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+      font-size: calc(0.96rem * var(--font-scale));
+      white-space: pre-line;
+    }
+
+    .repeated-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 14px 0;
+    }
+
+    .hint-box {
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: var(--muted);
+      font-size: calc(0.9rem * var(--font-scale));
+      margin-top: 10px;
+      white-space: pre-line;
+    }
+
+    .mystery-pill {
+      background: var(--plum-soft);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: calc(1rem * var(--font-scale));
+    }
+
+    .counter-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
     }
 
     .dots {
@@ -193,73 +408,235 @@
     }
 
     .dot {
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
-      border: 1.5px solid var(--accent);
+      border: 1.5px solid var(--plum);
       background: transparent;
       padding: 0;
+      cursor: pointer;
     }
 
     .dot.filled {
-      background: var(--accent);
+      background: var(--plum);
     }
 
-    .counter-label {
-      font-size: 0.88rem;
+    .font-bar {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .font-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 5px 10px;
       font-weight: 600;
-      color: var(--success);
+      font-size: 0.85rem;
+      cursor: pointer;
     }
 
-    .footer-note {
-      text-align: center;
+    .font-btn.active {
+      background: var(--plum);
+      color: #fff;
+      border-color: var(--plum);
+    }
+
+    .small-muted {
       color: var(--muted);
-      font-size: 0.82rem;
-      margin-top: 20px;
+      font-size: 0.9rem;
     }
 
-    .footer-note a {
-      color: var(--accent);
-      text-decoration: none;
+    .small-muted a {
+      color: var(--plum);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--nav-bg);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 12px;
+      z-index: 20;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+
+    .nav-btn.active {
+      color: var(--plum);
+      font-weight: 700;
+    }
+
+    .nav-icon {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .hidden {
+      display: none;
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <header>
-      <h1>Як молитися на вервиці?</h1>
-      <p>Молитва на вервиці є досить поширеним способом молитви в Українській Греко-Католицькій Церкві. На Вервиці можна молитися як приватно, так і спільнотно.</p>
+    <header class="top-brand">
+      <div class="cover-preview">
+        <img src="icon-54.png" alt="54 дні з Марією — Помпейська дев'ятниця" onerror="this.style.display='none'" />
+      </div>
+      <h1>54 дні з Марією</h1>
+      <div class="subtitle">Помпейська дев'ятниця • УГКЦ</div>
     </header>
 
-    <div class="controls">
-      <div class="row">
-        <select id="cycleSelect" aria-label="Вибір таїнств">
-          <option value="joyful">Радісні — в понеділок і вівторок</option>
-          <option value="luminous">Світлі — в четвер</option>
-          <option value="sorrowful">Страсні — в середу і п'ятницю</option>
-          <option value="glorious">Славні — в суботу і неділю</option>
-        </select>
-        <button class="soft" id="autoDayBtn" type="button">За днем тижня</button>
+    <!-- ГОЛОВНА -->
+    <section id="tab-home">
+      <div class="card journey-head">
+        <div class="flower">❀</div>
+        <div class="kicker">Твоя молитовна подорож</div>
+        <div class="day-big" id="homeDayTitle">День 1 із 54</div>
+        <div class="part-label" id="homePartLabel">Дні 1–27 • Радісні</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBar" style="width: 0%;"></div>
+        </div>
+        <div class="completed-text" id="completedSummary">Завершено 0 із 54 днів</div>
+        <button class="btn-primary" type="button" onclick="openTab('prayer')">Відкрити молитву</button>
       </div>
-      <div class="row">
-        <span class="day-hint" id="dayHint"></span>
-        <button class="soft" id="resetAllBtn" type="button">Скинути лічильники</button>
+
+      <div class="card">
+        <div class="guide-box">
+          <div class="guide-title" onclick="toggleGuide()">
+            <span>Як молитися (коротка інструкція)</span>
+            <span id="guideArrow">▾</span>
+          </div>
+          <ol class="guide-list" id="guideList">
+            <li>Молитва на вервиці триває 54 дні — оберіть день від 1 до 54 та відкрийте вкладку «Молитва».</li>
+            <li>Усередині кожного дня подано повний порядок молитов і таїнств за матеріалами УГКЦ.</li>
+            <li>У кожному десятку відмічайте «Богородице Діво» натисканням на зернятка або кнопку «+1», щоб не збитись.</li>
+            <li>Після молитви позначте день завершеним у «Календарі» або на екрані молитви, щоб зберегти прогрес.</li>
+          </ol>
+        </div>
+
+        <label class="field-label" for="daySelect">Вибрати день (1–54)</label>
+        <select id="daySelect"></select>
+
+        <div style="margin-top: 16px;">
+          <label class="field-label" for="startDateInput">Дата початку</label>
+          <input type="date" id="startDateInput" />
+        </div>
+
+        <div class="reminder-banner" id="homeReminderBanner">
+          <div>
+            <strong id="reminderStatusTitle">Щоденне нагадування</strong>
+            <div class="small-muted" id="reminderStatusSub">Налаштуйте час у «Налаштуваннях» або додайте в Календар.</div>
+          </div>
+          <button class="btn-mini" type="button" onclick="openTab('settings')">Налаштувати</button>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <main id="content"></main>
+    <!-- КАЛЕНДАР -->
+    <section id="tab-calendar" class="hidden">
+      <div class="card">
+        <h2 class="cal-title">Календар днів (1–54)</h2>
+        <div id="calendarList"></div>
+      </div>
+    </section>
 
-    <div class="footer-note">
-      Джерело: <a href="https://ugcc.ua/data/yak-molytysya-na-vervytsi-454/" target="_blank" rel="noopener">ugcc.ua — Як молитися на вервиці?</a> • Версія 1.2
-    </div>
+    <!-- МОЛИТВА -->
+    <section id="tab-prayer" class="hidden">
+      <div class="card">
+        <div class="kicker" id="prayerKicker">ДЕНЬ 1 ІЗ 54</div>
+        <div class="day-big" id="prayerDayHeading" style="font-size: 1.45rem;">День 1 із 54</div>
+        <div class="small-muted" id="prayerCycleInfo"></div>
+
+        <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn-mini" type="button" onclick="openTab('home')">← Головна</button>
+            <button class="btn-mini" type="button" id="toggleDayDoneBtn" onclick="toggleCurrentDayDone()"></button>
+          </div>
+
+          <div class="font-bar" aria-label="Розмір шрифту">
+            <button class="font-btn" id="font-sm" type="button" onclick="setFontScale(0.92)">А-</button>
+            <button class="font-btn active" id="font-md" type="button" onclick="setFontScale(1)">А</button>
+            <button class="font-btn" id="font-lg" type="button" onclick="setFontScale(1.16)">А+</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="prayerContent"></div>
+    </section>
+
+    <!-- НАЛАШТУВАННЯ -->
+    <section id="tab-settings" class="hidden">
+      <div class="card">
+        <h2 class="cal-title">Налаштування</h2>
+
+        <label class="field-label" for="reminderTimeInput">Час щоденного нагадування</label>
+        <input type="time" id="reminderTimeInput" />
+        <button class="btn-soft" type="button" onclick="downloadCalendarReminder()">Скачати нагадування в Календар (.ics на 54 дні)</button>
+
+        <button class="btn-soft" type="button" onclick="toggleTheme()">☾ Темна / світла тема</button>
+        <button class="btn-soft" type="button" onclick="exportProgress()">Зберегти резервну копію прогресу</button>
+        <button class="btn-soft" type="button" onclick="resetProgress()">Скинути позначки днів</button>
+
+        <div class="divider"></div>
+        <p class="small-muted" style="margin: 0 0 8px;">Дані зберігаються у пам'яті браузера на цьому пристрої.</p>
+        <p class="small-muted" style="margin: 0;">
+          Джерело тексту: <a href="https://ugcc.ua/data/yak-molytysya-na-vervytsi-454/" target="_blank" rel="noopener">Як молитися на вервиці? (УГКЦ)</a>.
+        </p>
+      </div>
+    </section>
   </div>
 
+  <nav class="bottom-nav" aria-label="Навігація">
+    <button class="nav-btn active" id="nav-home" type="button" onclick="openTab('home')">
+      <span class="nav-icon">⌂</span>
+      <span>Головна</span>
+    </button>
+    <button class="nav-btn" id="nav-calendar" type="button" onclick="openTab('calendar')">
+      <span class="nav-icon">▦</span>
+      <span>Календар</span>
+    </button>
+    <button class="nav-btn" id="nav-prayer" type="button" onclick="openTab('prayer')">
+      <span class="nav-icon">✝</span>
+      <span>Молитва</span>
+    </button>
+    <button class="nav-btn" id="nav-settings" type="button" onclick="openTab('settings')">
+      <span class="nav-icon">⚙</span>
+      <span>Налаштування</span>
+    </button>
+  </nav>
+
   <script>
-    const TEXTS = {
+    const UGCC_SOURCE = {
+      introTitle: "Як молитися на вервиці?",
+      introLead: "Молитва на вервиці є досить поширеним способом молитви в Українській Греко-Католицькій Церкві. На Вервиці можна молитися як приватно, так і спільнотно.",
+      step1Label: "1. На хрестику",
+      step1SignTitle: "Робимо знак хреста:",
       signOfCrossThree: "В ім'я Отця, і Сина, і Святого Духа. Амінь. (3)",
       slavaTobi: "Слава Тобі, Боже наш, слава Тобі!",
+      step1SpiritTitle: "Далі молимось молитву до Святого Духа:",
       tsaryuNebesnyy: "Царю небесний, утішителю, Душе істини, що всюди єси і все наповняєш, скарбнице благ і життя подателю, прийди і вселися в нас, і очисти нас від усякої скверни, і спаси, благий, душі наші.",
-      easterNote: "Від Великодня до Вознесіння, замість молитви до Святого Духа «Царю Небесний», співаємо тричі тропар Пасхи: «Христос воскрес із мертвих, смертю смерть подолав і тим, що в гробах, життя дарував».",
+      easterNote: "Від Великодня до Вознесіння, замість молитви до Святого Духа «Царю Небесний», співаємо тричі тропар Пасхи: «Христос воскрес із мертвих, смертю смерть подолав і тим що в гробах, життя дарував».",
+      step2Label: "2. На першому великому зернятку",
+      step2CreedTitle: "Промовляємо Символ віри:",
       creed:
         "Вірую в єдиного Бога Отця, Вседержителя, Творця неба і землі, і всього видимого і невидимого.\n" +
         "І в єдиного Господа Ісуса Христа, Сина Божого, Єдинородного, від Отця рожденного перед усіма віками — світло від світла, Бога істинного від Бога істинного, рожденного, несотворенного, єдиносущного з Отцем, що через Нього все постало.\n" +
@@ -269,20 +646,34 @@
         "В єдину, святу, соборну й апостольську Церкву.\n" +
         "Ісповідую одне хрещення на відпущення гріхів.\n" +
         "Очікую воскресення мертвих і життя будочого віку. Амінь.",
-      firstBead: "Слава Отцю, що нас сотворив, нині і повсякчас, і на віки віків. Амінь.",
-      secondBead: "Слава Сину, що нас відкупив, і нині, і повсякчас, і на віки віків. Амінь.",
-      thirdBead: "Слава Святому Духові, що нас просвітив, і в святій вірі утвердив, нині і повсякчас, і на віки віків. Амінь.",
-      glory: "Слава Отцю, і Сину, і Святому Духові, і нині і повсякчас, і на віки віків. Амінь.",
-      ourFather: "Отче наш, що єси на небесах, нехай святиться ім'я Твоє; нехай прийде Царство Твоє; нехай буде воля Твоя, як на небі, так і на землі. Хліб наш насущний дай нам сьогодні; і прости нам провини наші, як і ми прощаємо винуватцям нашим; і не введи нас у спокусу, але визволи нас від лукавого.",
+      step3Label: "3. На трьох малих зернятках",
+      firstBeadSign: "На першому робимо знак хреста:\nСлава Отцю, що нас сотворив, нині і повсякчас, і на віки віків. Амінь.",
+      secondBeadSign: "На другому робимо знак хреста:\nСлава Сину, що нас відкупив, і нині, і повсякчас, і на віки віків. Амінь.",
+      thirdBeadSign: "На третьому робимо знак хреста:\nСлава Святому Духові, що нас просвітив, і в святій вірі утвердив, нині і повсякчас, і на віки віків. Амінь.",
+      maryPrayerIntro: "Далі молимось молитву до Богородиці:",
       hailMary: "Богородице Діво, радуйся, Благодатна Маріє, Господь з Тобою. Благословенна Ти між жінками, і благословенний плід лона Твого, бо Ти породила Христа Спаса, Ізбавителя душ наших.",
+      afterThreeSign: "Робимо знак хреста:\nСлава Отцю, і Сину, і Святому Духові, і нині і повсякчас, і на віки вічні. Амінь.",
+      step4Label: "4. На великому зернятку",
+      step4Intro: "Промовляємо Таїнство*, відтак молимося Господню молитву:",
+      ourFather: "Отче наш, що єси на небесах, нехай святиться ім'я Твоє; нехай прийде Царство Твоє; нехай буде воля Твоя, як на небі, так і на землі. Хліб наш насущний дай нам сьогодні; і прости нам провини наші, як і ми прощаємо винуватцям нашим; і не введи нас у спокусу, але визволи нас від лукавого.",
+      step6Label: "6. На десятьох малих зернятках",
+      step6Intro: "Молимось молитву до Богородиці:",
+      step7Label: "7. На кінець десятка",
+      step7SignTitle: "Робимо знак хреста:",
+      glory: "Слава Отцю, і Сину, і Святому Духові, і нині і повсякчас, і на віки вічні. Амінь.",
+      step7JesusTitle: "Далі молимось молитву прощення до Ісуса Христа:",
       jesusPrayer: "О, наш любий Ісусе, прости нам наші гріхи, захорони нас від пекельного вогню, заведи до неба усі душі, особливо ті, що найбільше потребують Твого Милосердя.",
-      dostoyno: "Достойно є воістину величати блаженною Тебе, Богородицю, присноблаженну, і пренепорочну, і Матір Бога нашого. Чеснішу від херувимів і незрівнянно славнішу від серафимів, що без зотління Бога Слово породила, сущу Богородицю, тебе величаємо. Амінь."
+      step10Label: "10. На кінець вервиці",
+      step10MaryTitle: "Проказуємо молитву до Пресвятої Богородиці:",
+      dostoyno: "Достойно є воістину величати блаженною Тебе, Богородицю, присноблаженну, і пренепорочну, і Матір Бога нашого. Чеснішу від херувимів і незрівнянно славнішу від серафимів, що без зотління Бога Слово породила, сущу Богородицю, тебе величаємо. Амінь.",
+      step10EndSignTitle: "Робимо знак хреста:"
     };
 
     const CYCLES = {
       joyful: {
+        key: "joyful",
         name: "Радісні",
-        days: "в понеділок і вівторок",
+        schedule: "Радісні — в понеділок і вівторок.",
         mysteries: [
           "1. Благовіщення",
           "2. Відвідини святої Єлисавети",
@@ -292,8 +683,9 @@
         ]
       },
       luminous: {
+        key: "luminous",
         name: "Світлі",
-        days: "в четвер",
+        schedule: "Світлі — в четвер.",
         mysteries: [
           "1. Хрещення Ісуса в Йордані",
           "2. Чудо в Кані Галілейській",
@@ -303,8 +695,9 @@
         ]
       },
       sorrowful: {
+        key: "sorrowful",
         name: "Страсні",
-        days: "в середу і п'ятницю",
+        schedule: "Страсні — в середу і п'ятницю.",
         mysteries: [
           "1. Молитва Ісуса в Оливному саду",
           "2. Бичування Христа",
@@ -314,8 +707,9 @@
         ]
       },
       glorious: {
+        key: "glorious",
         name: "Славні",
-        days: "в суботу і неділю",
+        schedule: "Славні — в суботу і неділю.",
         mysteries: [
           "1. Воскресіння Ісуса Христа",
           "2. Вознесіння Ісуса Христа",
@@ -326,176 +720,217 @@
       }
     };
 
-    const counts = [0, 0, 0, 0, 0];
-    const cycleSelect = document.getElementById("cycleSelect");
-    const dayHint = document.getElementById("dayHint");
-    const content = document.getElementById("content");
+    const STORAGE_KEY = "vervytsya_54_ugcc_full_v2";
+    const defaultState = {
+      selectedDay: 1,
+      startDate: "",
+      reminderTime: "20:00",
+      completedDays: [],
+      dark: false,
+      fontScale: 1,
+      guideOpen: true,
+      decadeCounts: [0, 0, 0, 0, 0],
+      expandedRepeat: [false, false, false, false, false]
+    };
 
-    function getCycleForToday() {
-      const day = new Date().getDay();
-      if (day === 1 || day === 2) return "joyful";
-      if (day === 4) return "luminous";
-      if (day === 3 || day === 5) return "sorrowful";
-      return "glorious";
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        return { ...defaultState, ...JSON.parse(raw) };
+      } catch {
+        return { ...defaultState };
+      }
     }
 
-    function updateDayHint() {
-      const names = ["неділя", "понеділок", "вівторок", "середа", "четвер", "п'ятниця", "субота"];
-      const todayName = names[new Date().getDay()];
-      const rec = CYCLES[getCycleForToday()];
-      dayHint.textContent = `Сьогодні ${todayName} — ${rec.name} (${rec.days}).`;
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
     }
 
-    function render() {
-      const cycle = CYCLES[cycleSelect.value];
-      let html = "";
+    function getDateForDay(day) {
+      if (!state.startDate) return null;
+      const parts = state.startDate.split("-").map(Number);
+      if (parts.length !== 3) return null;
+      return new Date(parts[0], parts[1] - 1, parts[2] + (day - 1));
+    }
 
-      // 1. На хрестику
-      html += `
-        <section class="card">
-          <span class="badge">1. На хрестику</span>
-          <h2>Знак хреста та молитва до Святого Духа</h2>
-          <div class="prayer-text">Робимо знак хреста:
-${TEXTS.signOfCrossThree}
-${TEXTS.slavaTobi}
+    function formatShortDate(dateObj) {
+      if (!dateObj) return "";
+      const dd = String(dateObj.getDate()).padStart(2, "0");
+      const mm = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const yyyy = dateObj.getFullYear();
+      return `${dd}.${mm}.${yyyy}`;
+    }
 
-Далі молимось молитву до Святого Духа:
-${TEXTS.tsaryuNebesnyy}</div>
-          <div class="note-box">${TEXTS.easterNote}</div>
-        </section>
+    function getCycleForDay(day) {
+      const targetDate = getDateForDay(day) || new Date();
+      const wd = targetDate.getDay();
+      if (wd === 1 || wd === 2) return CYCLES.joyful;
+      if (wd === 4) return CYCLES.luminous;
+      if (wd === 3 || wd === 5) return CYCLES.sorrowful;
+      return CYCLES.glorious;
+    }
+
+    function openTab(tabName) {
+      ["home", "calendar", "prayer", "settings"].forEach((name) => {
+        document.getElementById(`tab-${name}`).classList.toggle("hidden", name !== tabName); document.getElementById(`nav-${name}`).classList.toggle("active", name === tabName);
+      });
+      if (tabName === "prayer") renderPrayer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleGuide() {
+      state.guideOpen = !state.guideOpen;
+      saveState();
+      renderGuide();
+    }
+
+    function renderGuide() {
+      document.getElementById("guideList").classList.toggle("hidden", !state.guideOpen);
+      document.getElementById("guideArrow").textContent = state.guideOpen ? "▴" : "▾";
+    }
+
+    function initDaySelect() {
+      const sel = document.getElementById("daySelect");
+      sel.innerHTML = "";
+      for (let d = 1; d <= 54; d++) {
+        const opt = document.createElement("option");
+        opt.value = String(d);
+        const dt = getDateForDay(d);
+        const cyc = getCycleForDay(d);
+        opt.textContent = dt
+          ? `День ${d} (${formatShortDate(dt)}) — ${cyc.name}` : `День ${d} — ${cyc.name}`; sel.appendChild(opt); } sel.value = String(state.selectedDay); sel.onchange = () => { state.selectedDay = Number(sel.value); state.decadeCounts = [0, 0, 0, 0, 0]; saveState(); renderAll(); }; }  function renderHome() { const day = state.selectedDay; const doneCount = state.completedDays.length; const pct = Math.round((doneCount / 54) * 100); const cycle = getCycleForDay(day); const isDone = state.completedDays.includes(day);  document.getElementById("homeDayTitle").textContent = `День ${day} із 54`;
+      document.getElementById("homePartLabel").textContent = `${cycle.name} •${cycle.schedule}`;
+      document.getElementById("progressBar").style.width = `${pct}\%`; document.getElementById("completedSummary").textContent = `Завершено ${doneCount} із 54 днів`;
+      document.getElementById("startDateInput").value = state.startDate || "";
+      document.getElementById("reminderTimeInput").value = state.reminderTime || "20:00";
+
+      document.getElementById("reminderStatusTitle").textContent =
+        `Щоденне нагадування о ${state.reminderTime \vert{}\vert{} "20:00"}`; document.getElementById("reminderStatusSub").textContent = isDone ? `День ${day} уже позначено як завершений.`
+        : `День ${day} ще не позначено як завершений.`; }  function renderCalendar() { const container = document.getElementById("calendarList"); let html = ""; for (let d = 1; d <= 54; d++) { const isDone = state.completedDays.includes(d); const dt = getDateForDay(d); const cyc = getCycleForDay(d); const dateText = dt ? ` • ${formatShortDate(dt)}` : "";
+        html += `
+          <div class="cal-row">
+            <div>
+              <div class="cal-day-title">День ${d}${dateText}</div>
+              <div class="cal-day-sub">${cyc.name}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button class="check-btn ${isDone ? "done" : ""}" type="button" aria-label="Позначити день ${d}" onclick="toggleDayDone(${d})">${isDone ? "✓" : ""}</button>
+              <button class="btn-mini" type="button" onclick="selectAndOpenPrayer(${d})">Читати</button>
+            </div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function selectAndOpenPrayer(day) {
+      state.selectedDay = day;
+      state.decadeCounts = [0, 0, 0, 0, 0];
+      saveState();
+      initDaySelect();
+      renderAll();
+      openTab("prayer");
+    }
+
+    function toggleDayDone(day) {
+      const idx = state.completedDays.indexOf(day);
+      if (idx === -1) state.completedDays.push(day);
+      else state.completedDays.splice(idx, 1);
+      saveState();
+      renderAll();
+    }
+
+    function toggleCurrentDayDone() {
+      toggleDayDone(state.selectedDay);
+    }
+
+    function renderPrayer() {
+      const day = state.selectedDay;
+      const isDone = state.completedDays.includes(day);
+      const cycle = getCycleForDay(day);
+      const dt = getDateForDay(day);
+
+      document.getElementById("prayerKicker").textContent = `ДЕНЬ ${day} ІЗ 54`; document.getElementById("prayerDayHeading").textContent = `День ${day} із 54`;
+      document.getElementById("prayerCycleInfo").textContent =
+        `${dt ? `Дата: ${formatShortDate(dt)} • ` : ""}${cycle.schedule}`;
+      document.getElementById("toggleDayDoneBtn").textContent =
+        isDone ? "✓ День завершено" : "Позначити день завершеним";
+
+      let html = `
+        <div class="card">
+          <h2 class="prayer-section-title">${UGCC_SOURCE.introTitle}</h2>
+          <div class="prayer-body">${UGCC_SOURCE.introLead}</div>
+        </div>
+
+        <div class="card">
+          <h2 class="prayer-section-title">Початок молитви</h2>
+
+          <div class="step-heading">${UGCC_SOURCE.step1Label}</div>
+          <div class="prayer-body">${UGCC_SOURCE.step1SignTitle}
+${UGCC_SOURCE.signOfCrossThree}${UGCC_SOURCE.slavaTobi}
+
+${UGCC_SOURCE.step1SpiritTitle}${UGCC_SOURCE.tsaryuNebesnyy}</div>
+          <div class="hint-box">${UGCC_SOURCE.easterNote}</div>
+
+          <div class="divider"></div>
+          <div class="step-heading">${UGCC_SOURCE.step2Label}</div>
+          <div class="prayer-body">${UGCC_SOURCE.step2CreedTitle}${UGCC_SOURCE.creed}</div>
+
+          <div class="divider"></div>
+          <div class="step-heading">${UGCC_SOURCE.step3Label}</div>
+          <div class="prayer-body">${UGCC_SOURCE.firstBeadSign}
+${UGCC_SOURCE.maryPrayerIntro}${UGCC_SOURCE.hailMary}
+
+${UGCC_SOURCE.secondBeadSign}
+${UGCC_SOURCE.maryPrayerIntro}${UGCC_SOURCE.hailMary}
+
+${UGCC_SOURCE.thirdBeadSign}
+${UGCC_SOURCE.maryPrayerIntro}${UGCC_SOURCE.hailMary}
+
+${UGCC_SOURCE.afterThreeSign}</div>
+        </div>
       `;
 
-      // 2. На першому великому зернятку
-      html += `
-        <section class="card">
-          <span class="badge">2. На першому великому зернятку</span>
-          <h2>Символ віри</h2>
-          <div class="prayer-text">Промовляємо Символ віри:
-${TEXTS.creed}</div>
-        </section>
-      `;
-
-      // 3. На трьох малих зернятках
-      html += `
-        <section class="card">
-          <span class="badge">3. На трьох малих зернятках</span>
-          <h2>Три молитви до Богородиці</h2>
-          <div class="sub-block" style="border-top:none;padding-top:0;margin-top:4px;">
-            <div class="sub-title">На першому робимо знак хреста</div>
-            <div class="prayer-text">${TEXTS.firstBead}
-Далі молимось молитву до Богородиці:
-${TEXTS.hailMary}</div>
-          </div>
-          <div class="sub-block">
-            <div class="sub-title">На другому робимо знак хреста</div>
-            <div class="prayer-text">${TEXTS.secondBead}
-Далі молимось молитву до Богородиці:
-${TEXTS.hailMary}</div>
-          </div>
-          <div class="sub-block">
-            <div class="sub-title">На третьому робимо знак хреста</div>
-            <div class="prayer-text">${TEXTS.thirdBead}
-Далі молимось молитву до Богородиці:
-${TEXTS.hailMary}</div>
-          </div>
-          <div class="sub-block">
-            <div class="sub-title">Робимо знак хреста</div>
-            <div class="prayer-text">${TEXTS.glory}</div>
-          </div>
-        </section>
-      `;
-
-      // 4, 6, 7. Десятки (Таїнство + Отче наш на великому зернятку -> 10 Богородице Діво на десяти малих -> Слава Отцю і молитва прощення до Ісуса Христа на кінець десятка)
       cycle.mysteries.forEach((mystery, idx) => {
-        const current = counts[idx];
+        const count = state.decadeCounts[idx] || 0;
+        const expanded = Boolean(state.expandedRepeat[idx]);
+
         const dots = Array.from({ length: 10 }, (_, d) => {
-          const filled = d < current ? "filled" : "";
-          return `<button class="dot ${filled}" type="button" aria-label="Зернятко ${d + 1}" onclick="setCount(${idx}, ${d + 1})"></button>`;
+          const filled = d < count ? "filled" : "";
+          return `<button class="dot ${filled}" type="button" aria-label="Зернятко ${d + 1}" onclick="setDecadeCount(${idx},${d + 1})"></button>`;
         }).join("");
 
-        const nextLabel = idx < 4
+        const repeatedHtml = expanded
+          ? `<div class="repeated-list">${Array.from({ length: 10 }, (_, k) =>
+              `<div class="repeated-item"><strong>${k + 1}.</strong> ${UGCC_SOURCE.hailMary}</div>`
+            ).join("")}</div>`
+          : "";
+
+        const transitionText = idx < 4
           ? "Відтак проказуємо наступне Таїнство… Отче наш… Богородице Діво… О, наш любий Ісусе…"
-          : "Після п'ятого десятка переходимо до завершення вервиці.";
+          : "Після п'ятого десятка переходимо до завершення вервиці (10. На кінець вервиці).";
 
         html += `
-          <section class="card">
-            <span class="badge">4 / 6 / 7 • Десяток ${idx + 1} з 5 (${cycle.name})</span>
-            <div class="mystery-box">Промовляємо Таїнство: ${mystery}</div>
+          <div class="card">
+            <div class="mystery-pill">Десяток ${idx + 1} з 5 • ${cycle.name} —${mystery}</div>
 
-            <div class="sub-block" style="border-top:none;padding-top:0;margin-top:4px;">
-              <div class="sub-title">4. На великому зернятку • Господня молитва</div>
-              <div class="prayer-text">Відтак молимося Господню молитву:
-${TEXTS.ourFather}</div>
-            </div>
+            <div class="step-heading">${UGCC_SOURCE.step4Label}</div>
+            <div class="prayer-body">Промовляємо Таїнство: ${mystery}
+${UGCC_SOURCE.step4Intro}${UGCC_SOURCE.ourFather}</div>
 
-            <div class="sub-block">
-              <div class="sub-title">6. На десятьох малих зернятках • Молитва до Богородиці</div>
-              <div class="prayer-text">Молимось молитву до Богородиці:
-${TEXTS.hailMary}</div>
-              <div class="counter-row">
-                <div class="dots">${dots}</div>
-                <div class="row" style="gap:6px;">
-                  <span class="counter-label">${current}/10</span>
-                  <button class="primary" type="button" onclick="incCount(${idx})">+1</button>
-                </div>
+            <div class="divider"></div>
+            <div class="step-heading">${UGCC_SOURCE.step6Label}</div>
+            <div class="prayer-body">${UGCC_SOURCE.step6Intro}${UGCC_SOURCE.hailMary}</div>
+
+            <div class="counter-box">
+              <div class="dots">${dots}</div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong>${count}/10</strong>
+                <button class="btn-mini" type="button" onclick="incDecadeCount(${idx})">+1</button>
+                <button class="btn-outline-mini" type="button" onclick="toggleRepeatList(${idx})">${expanded ? "Згорнути 10 разів" : "Розгорнути 10 разів"}</button>
               </div>
-            </div>
-
-            <div class="sub-block">
-              <div class="sub-title">7. На кінець десятка</div>
-              <div class="prayer-text">Робимо знак хреста:
-${TEXTS.glory}
-
-Далі молимось молитву прощення до Ісуса Христа:
-${TEXTS.jesusPrayer}</div>
-              <div class="note-box">${nextLabel}</div>
-            </div>
-          </section>
-        `;
-      });
-
-      // 10. На кінець вервиці
-      html += `
-        <section class="card">
-          <span class="badge">10. На кінець вервиці</span>
-          <h2>Молитва до Пресвятої Богородиці та знак хреста</h2>
-          <div class="prayer-text">Проказуємо молитву до Пресвятої Богородиці:
-${TEXTS.dostoyno}
-
-Робимо знак хреста:
-${TEXTS.signOfCrossThree}</div>
-        </section>
-      `;
-
-      content.innerHTML = html;
-    }
-
-    function incCount(idx) {
-      counts[idx] = counts[idx] >= 10 ? 0 : counts[idx] + 1;
-      render();
-    }
-
-    function setCount(idx, val) {
-      counts[idx] = counts[idx] === val ? val - 1 : val;
-      render();
-    }
-
-    document.getElementById("autoDayBtn").addEventListener("click", () => {
-      cycleSelect.value = getCycleForToday();
-      updateDayHint();
-      render();
-    });
-
-    document.getElementById("resetAllBtn").addEventListener("click", () => {
-      for (let i = 0; i < counts.length; i++) counts[i] = 0;
-      render();
-    });
-
-    cycleSelect.addEventListener("change", render);
-
-    cycleSelect.value = getCycleForToday();
-    updateDayHint();
-    render();
-  </script>
-</body>
-</html>
